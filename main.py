@@ -15,7 +15,16 @@ STORY = (
 )
 
 
+def validate(story: str) -> None:
+    """Gate: the sealed scorer only accepts 1-280 chars, two sentences."""
+    if not 1 <= len(story) <= 280:
+        raise ValueError(f"story is {len(story)} chars, must be 1-280")
+    if story.count(".") != 2:
+        raise ValueError("story must be exactly two sentences")
+
+
 def main() -> None:
+    validate(STORY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(STORY)
